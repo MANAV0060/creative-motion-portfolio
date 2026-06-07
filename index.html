@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MANAV SINGH | CREATIVE DEVELOPER</title>
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Explore my creative portfolio featuring 3D experiences, dynamic pricing case studies, AR/VR, and award-winning frontend and full-stack development." />
+    <meta name="keywords" content="Portfolio, 3D Web, Frontend Developer, UI/UX, Three.js, React, GSAP" />
+    <meta name="author" content="Manav Singh" />
+    <meta name="robots" content="index, follow" />
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+    <link rel="manifest" href="images/site.webmanifest">
+
+    <!-- Open Graph for Social Sharing -->
+    <meta property="og:title" content="MANAV SINGH | CREATIVE DEVELOPER" />
+    <meta property="og:description" content="Discover my case studies, 3D web experiences and web applications." />
+    <meta property="og:image" content="https://manav.codes/images/android-chrome-512x512.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://manav.codes" />
+
+    <!-- Structured Data (JSON-LD) -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "MANAV SINGH | CREATIVE DEVELOPER",
+      "url": "https://manav.codes",
+      "description": "Creative portfolio of a forward-thinking developer and designer."
+    }
+    </script>
+    <style>
+      @layer base {
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --bg-color: #f0f0f0;
+      }
+      body {
+        background-color: var(--bg-color);
+        color: #000000;
+        font-family: 'Inter', sans-serif;
+        width: 100%;
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+      .font-playfair {
+        font-family: 'Playfair Display', serif;
+      }
+      .font-anton {
+        font-family: 'Anton', sans-serif;
+      }
+      ::selection {
+        background: #ffffff;
+        color: #000000;
+      }
+      canvas {
+        touch-action: none;
+      }
+      .transform-style-3d {
+        transform-style: preserve-3d;
+      }
+      * {
+        cursor: none !important;
+      }
+      a, button, .cursor-pointer {
+        cursor: none !important;
+      }
+    }
+    </style>
+  </head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
