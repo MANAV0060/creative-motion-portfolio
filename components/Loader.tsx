@@ -111,24 +111,14 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete, isLoading = true }) 
       // Initial tilt for perspective and slant
       gsap.set(tiltRef.current, { rotateX: 15, rotateY: -5, rotateZ: -6 });
 
-      // Mouse move listener for tilting
+      // Mouse move listener for tilting (use quickTo to avoid per-event tween churn)
+      const tiltXTo = gsap.quickTo(tiltRef.current, 'rotateX', { duration: 0.5, ease: 'power2.out' });
+      const tiltYTo = gsap.quickTo(tiltRef.current, 'rotateY', { duration: 0.5, ease: 'power2.out' });
       const handleMouseMove = (e: MouseEvent) => {
-        const { clientX, clientY } = e;
-        const { innerWidth, innerHeight } = window;
-        
-        // Normalized coordinates (-1 to 1)
-        const x = (clientX / innerWidth - 0.5) * 2;
-        const y = (clientY / innerHeight - 0.5) * 2;
-
-        // Animate tilt
-        // rotateX: tilting up/down (y-axis movement)
-        // rotateY: tilting left/right (x-axis movement)
-        gsap.to(tiltRef.current, {
-          rotateX: 15 - y * 20, 
-          rotateY: -5 + x * 20, 
-          duration: 0.8,
-          ease: "power2.out"
-        });
+        const x = (e.clientX / window.innerWidth - 0.5) * 2;
+        const y = (e.clientY / window.innerHeight - 0.5) * 2;
+        tiltXTo(15 - y * 20);
+        tiltYTo(-5 + x * 20);
       };
 
       window.addEventListener('mousemove', handleMouseMove);
@@ -171,11 +161,9 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete, isLoading = true }) 
         }
       }, "+=0.4");
 
-      // Progress animation
-      // We'll let the progress reach 100% naturally over 5s
-      // but wait for isLoading to be false before completing
+      // Progress animation — snappy entry so users reach the portfolio quickly
       gsap.to({}, {
-        duration: 5,
+        duration: 1.8,
         onUpdate: function() {
           const val = Math.round(this.progress() * 99);
           setProgress(val);
@@ -186,13 +174,12 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete, isLoading = true }) 
               setProgress(100);
               gsap.to(containerRef.current, {
                 opacity: 0,
-                duration: 1.2,
-                ease: 'power4.inOut',
+                duration: 0.55,
+                ease: 'power3.inOut',
                 onComplete: onComplete,
               });
             } else {
-              // Wait for assets to load
-              gsap.delayedCall(0.5, checkLoading);
+              gsap.delayedCall(0.15, checkLoading);
             }
           };
           checkLoading();

@@ -4,6 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Canvas } from '@react-three/fiber';
 import { Float, Environment, Center } from '@react-three/drei';
 import { motion, useScroll, useTransform } from 'motion/react';
+import { useInView } from 'react-intersection-observer';
 import { AnimatedCirclesModel } from './models/AnimatedCircles';
 import WaveyImage from './WaveyImage';
 
@@ -20,6 +21,7 @@ const FooterSvg = ({ src }: { src: string }) => (
 
 export const IdeologyAndContact: React.FC = () => {
   const [isMobile, setIsMobile] = useState(false);
+  const { ref: modelInViewRef, inView: modelInView } = useInView({ rootMargin: '250px' });
   const sectionRef = useRef<HTMLDivElement>(null);
   const modelContainerRef = useRef<HTMLDivElement>(null);
   const contactRef = useRef<HTMLDivElement>(null);
@@ -140,7 +142,7 @@ export const IdeologyAndContact: React.FC = () => {
         </div>
 
         {/* Right Side: 3D Model that will move with scroll */}
-        <div className="w-full md:w-1/2 relative flex items-center justify-center z-10">
+        <div className="w-full md:w-1/2 relative flex items-center justify-center z-10 pointer-events-none">
           <motion.div
             ref={modelContainerRef}
             style={{
@@ -150,8 +152,14 @@ export const IdeologyAndContact: React.FC = () => {
             }}
             className="absolute md:relative w-full md:h-full flex items-center justify-center"
           >
-            <div className="w-full h-[50vh] md:w-[90%] md:h-[90%] relative">
-              <Canvas camera={{ position: [0, 0, 80], fov: 45 }} style={{ touchAction: 'pan-y' }}>
+            <div ref={modelInViewRef} className="w-full h-[50vh] md:w-[90%] md:h-[90%] relative">
+              <Canvas
+                dpr={[1, 1.5]}
+                frameloop={modelInView ? 'always' : 'demand'}
+                gl={{ antialias: false, powerPreference: 'high-performance' }}
+                camera={{ position: [0, 0, 80], fov: 45 }}
+                style={{ touchAction: 'pan-y' }}
+              >
                 <Suspense fallback={null}>
                   <Environment preset="night" />
                   <ambientLight intensity={0.01} />
@@ -182,7 +190,7 @@ export const IdeologyAndContact: React.FC = () => {
         </motion.div>
 
         {/* Header Area */}
-        <div className="w-full max-w-[1400px] px-8 md:px-20 z-10 flex flex-col md:flex-row justify-between items-end mb-12 md:mb-32">
+        <div className="w-full max-w-[1400px] px-8 md:px-20 z-10 flex flex-col md:flex-row justify-between items-end mb-12 md:mb-24">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
@@ -206,7 +214,7 @@ export const IdeologyAndContact: React.FC = () => {
             className="hidden md:block text-right max-w-xs"
           >
             <p className="text-xs uppercase tracking-[0.3em] font-black opacity-30 leading-relaxed">
-              Crafting digital ecosystems through code and design precision.
+              Computer Engineering undergraduate building full-stack, real-time &amp; AI systems.
             </p>
           </motion.div>
         </div>
@@ -214,55 +222,106 @@ export const IdeologyAndContact: React.FC = () => {
         {/* Content Grid */}
         <div className="w-full max-w-[1400px] px-8 md:px-20 z-10 grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
 
-          {/* Company Info - Floating Left */}
-          <div className="md:col-span-4 space-y-12">
+          {/* Left Column: Education & Core Stack */}
+          <div className="md:col-span-5 space-y-10">
             <motion.div
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.7 }}
+              className="space-y-8"
             >
-              <img
-                src="/images/enpointe_logo.png"
-                alt="Enpointe"
-                className="w-[80vw] md:w-[35vw] md:max-w-[40vw] -ml-4 md:-ml-10 md:-mt-10"
-              />
-              <div className="mt-6 space-y-4">
-                <div className="flex flex-col">
-                  <span className="text-sm font-black uppercase tracking-widest text-black/30 z-0">Position</span>
-                  <span className="text-xl md:text-2xl font-bold">Full Stack & Flutter Developer</span>
+              <div>
+                <span className="text-[11px] font-black uppercase tracking-[0.35em] text-black/35 block mb-3">
+                  Education
+                </span>
+                <h3 className="text-3xl md:text-5xl font-anton tracking-tight leading-[0.95] uppercase">
+                  TCET Mumbai
+                </h3>
+                <p className="mt-2 text-lg md:text-xl font-bold text-black/85">
+                  B.E. in Computer Engineering
+                </p>
+                <p className="text-xs uppercase tracking-[0.25em] font-bold text-black/40 mt-1">
+                  Jul 2023 &ndash; Jun 2027 &middot; Mumbai, India
+                </p>
+              </div>
+
+              <div className="h-[1px] w-16 bg-black/15" />
+
+              <div>
+                <span className="text-[11px] font-black uppercase tracking-[0.35em] text-black/35 block mb-2">
+                  Previous
+                </span>
+                <p className="text-base md:text-lg font-bold text-black/80">
+                  SanskarDham Vidyalaya Jr. College
+                </p>
+                <p className="text-xs uppercase tracking-[0.25em] font-bold text-black/40 mt-0.5">
+                  Higher Secondary (HSC) &middot; 2022 &ndash; 2023
+                </p>
+              </div>
+
+              <div className="h-[1px] w-16 bg-black/15" />
+
+              <div>
+                <span className="text-[11px] font-black uppercase tracking-[0.35em] text-black/35 block mb-3">
+                  Core Stack
+                </span>
+                <div className="flex flex-wrap gap-2">
+                  {['Java', 'Spring Boot', 'Python', 'TypeScript', 'React', 'Angular', 'PostgreSQL', 'SQLite', 'Gemini API', 'Docker'].map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1 border border-black/15 text-[10px] font-black uppercase tracking-[0.18em] text-black/70 bg-black/[0.02]"
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
               </div>
             </motion.div>
-
-            <div className="absolute inset-0 m-6 z-20 pointer-events-none group-hover:m-4 transition-all duration-700" />
           </div>
 
-          {/* Core Responsibilities - Center/Right */}
-          <div className="md:col-start-6 md:col-span-7 space-y-16 mt-12 md:mt-0 flex flex-col items-end">
+          {/* Right Column: Internship, Training & Extracurriculars */}
+          <div className="md:col-start-6 md:col-span-7 space-y-14 mt-4 md:mt-0 flex flex-col items-end">
             <motion.div
               initial={{ opacity: 0, x: 20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="space-y-10 w-full"
+              transition={{ duration: 0.8, delay: 0.25 }}
+              className="space-y-12 w-full"
             >
               <div className="relative flex flex-col items-end text-right">
-                <h4 className="text-3xl md:text-5xl font-anton tracking-tight leading-tight uppercase z-0">
-                  Full-Stack Engineer – Mobile Apps <br /> & Data-Driven Systems
+                <span className="text-[10px] font-black uppercase tracking-[0.35em] text-black/35 mb-2">
+                  01 &middot; Internship &middot; Apr 2026 &ndash; May 2026
+                </span>
+                <h4 className="text-3xl md:text-5xl font-anton tracking-tight leading-tight uppercase">
+                  UI/UX Design Intern<br />Singh Classes
                 </h4>
-                <p className="mt-4 text-lg opacity-50 max-w-lg leading-relaxed font-medium z-0">
-                  Leading the architecture of complex data processing pipelines.
+                <p className="mt-3 text-base md:text-lg opacity-55 max-w-lg leading-relaxed font-medium">
+                  Collaborated with full-stack developers to design responsive educational web interfaces and shipped wireframes, interactive prototypes, and production-ready Figma UI.
                 </p>
               </div>
 
               <div className="relative flex flex-col items-end text-right">
-                <span className="absolute -left-8 top-2 text-[10px] font-black opacity-20 hidden md:block">02</span>
-                <h4 className="text-3xl md:text-5xl font-anton tracking-tight leading-tight uppercase z-0">
-                  ENGINEERING CROSS-PLATFORM <br /> APPLICATION EXPERIENCES
+                <span className="text-[10px] font-black uppercase tracking-[0.35em] text-black/35 mb-2">
+                  02 &middot; Training &amp; Foundations
+                </span>
+                <h4 className="text-3xl md:text-5xl font-anton tracking-tight leading-tight uppercase">
+                  Full-Stack Engineering &amp;<br />Generative AI Systems
                 </h4>
-                <p className="mt-4 text-lg opacity-50 max-w-lg leading-relaxed font-medium z-0">
-                  Building high-performance mobile applications with Flutter, delivering seamless experiences across platforms.
+                <p className="mt-3 text-base md:text-lg opacity-55 max-w-lg leading-relaxed font-medium">
+                  Trained via ISG Full Stack Development (FSD) course alongside DSA, DBMS, OS, Computer Networks, REST APIs, RAG, and AI Agent workflows.
+                </p>
+              </div>
+
+              <div className="relative flex flex-col items-end text-right">
+                <span className="text-[10px] font-black uppercase tracking-[0.35em] text-black/35 mb-2">
+                  03 &middot; Creative &amp; Community &middot; Jul 2025 &ndash; Present
+                </span>
+                <h4 className="text-3xl md:text-5xl font-anton tracking-tight leading-tight uppercase">
+                  Freelance Designer &amp;<br />Street Cause Mumbai
+                </h4>
+                <p className="mt-3 text-base md:text-lg opacity-55 max-w-lg leading-relaxed font-medium">
+                  Delivering video editing, thumbnails, posters, and digital designs for clients while contributing to youth-led social campaigns and community drives.
                 </p>
               </div>
             </motion.div>

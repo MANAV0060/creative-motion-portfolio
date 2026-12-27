@@ -3,6 +3,7 @@ import { Canvas, extend, useFrame, useLoader } from '@react-three/fiber';
 import { shaderMaterial } from '@react-three/drei';
 import * as THREE from 'three';
 import { motion, useSpring, useMotionValue } from 'motion/react';
+import { useInView } from 'react-intersection-observer';
 
 // Vertex Shader
 const vertexShader = `
@@ -122,8 +123,8 @@ const Wave = ({ imageUrl }: { imageUrl: string }) => {
 
   return (
     <mesh>
-      {/* Increased geometry segments for smoother distortion */}
-      <planeGeometry args={[1.5, 2, 128, 128]} />
+      {/* Optimized segments (48x48 vs 128x128 = ~7x fewer Simplex noise evals per frame) */}
+      <planeGeometry args={[1.5, 2, 48, 48]} />
       {/* @ts-ignore */}
       <waveMaterial ref={ref} uTexture={texture} />
     </mesh>
@@ -132,6 +133,7 @@ const Wave = ({ imageUrl }: { imageUrl: string }) => {
 
 // Scene Component
 const WaveyImage: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
+  const { ref: inViewRef, inView } = useInView({ rootMargin: '200px' });
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
@@ -159,6 +161,7 @@ const WaveyImage: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
 
   return (
     <motion.div
+      ref={inViewRef}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       style={{
@@ -169,11 +172,12 @@ const WaveyImage: React.FC<{ imageUrl: string }> = ({ imageUrl }) => {
         cursor: 'pointer'
       }}
     >
-      <Canvas 
-        className='waveyImageCanvas' 
-        camera={{ fov: 15, position: [0, 0, 8] }} 
-        //@ts-ignore 
-        alpha={true}
+      <Canvas
+        className='waveyImageCanvas'
+        dpr={[1, 1.5]}
+        frameloop={inView ? 'always' : 'demand'}
+        camera={{ fov: 15, position: [0, 0, 8] }}
+        gl={{ alpha: true, antialias: false, powerPreference: 'high-performance' }}
         style={{ backgroundColor: 'transparent' }}
       >
         <Suspense fallback={null}>

@@ -21,11 +21,11 @@ export const AboutMe: React.FC = () => {
     offset: ["start start", "end end"]
   });
 
-  // Smooth out the scroll progress
+  // Smooth out the scroll progress (settles cleanly without lingering micro-updates)
   const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 100,
-    damping: 30,
-    restDelta: 0.001
+    stiffness: 110,
+    damping: 34,
+    restDelta: 0.01
   });
 
   return (
@@ -82,7 +82,7 @@ export const AboutMe: React.FC = () => {
                   <div className="space-y-2">
                     <p className="text-[10px] uppercase tracking-[0.4em] font-bold opacity-60">Expertise</p>
                     <p className="text-[10px] md:text-xs uppercase tracking-[0.25em] leading-relaxed opacity-80">
-                      Interactive Storytelling / 3D Web / Immersive Experiences / Creative Engineering / Performance Optimization / Cross-Platform Apps / Soluton Architecture
+                      Interactive Storytelling / 3D Web / Immersive Experiences / Creative Engineering / Performance Optimization / Cross-Platform Apps / Solution Architecture
                     </p>
                   </div>
                 </div>
@@ -159,11 +159,13 @@ function ScrollImage({ src, index, total, progress }: ScrollImageProps) {
         width: '37.5vh',
         height: '50vh',
       }}
-      className="shadow-2xl rounded-sm overflow-hidden border border-black/5 bg-white"
+      className="shadow-2xl rounded-sm overflow-hidden border border-black/5 bg-white will-change-transform"
     >
       <img 
         src={src} 
         alt={`About ${index}`} 
+        loading="lazy"
+        decoding="async"
         className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
         referrerPolicy="no-referrer"
       />

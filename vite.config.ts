@@ -21,7 +21,14 @@ export default defineConfig(async ({ mode }) => {
           renderer: new PuppeteerRenderer(),
           //@ts-ignore
           staticDir: path.join(__dirname, 'dist'),
-          routes: ['/', '/project', '/arzen', '/dp', '/novo', '/novousher']
+          routes: [
+            '/',
+            '/creative-projects',
+            '/projects/smart-ai-trading-journal',
+            '/projects/smart-restaurant',
+            '/projects/depthflow',
+            '/projects/employee-management'
+          ]
         })
       );
     }
@@ -35,6 +42,16 @@ export default defineConfig(async ({ mode }) => {
       define: {
         'process.env.API_KEY': JSON.stringify(env.GEMINI_API_KEY),
         'process.env.GEMINI_API_KEY': JSON.stringify(env.GEMINI_API_KEY)
+      },
+      build: {
+        rollupOptions: {
+          output: {
+            manualChunks: {
+              'three-vendor': ['three', '@react-three/fiber', '@react-three/drei'],
+              'motion-vendor': ['gsap', 'lenis', 'motion'],
+            },
+          },
+        },
       },
       resolve: {
         alias: {

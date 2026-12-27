@@ -17,6 +17,9 @@ import { ArzenCaseStudy } from './components/ArzenCaseStudy';
 import { DynamicPricingCaseStudy } from './components/DynamicPricingCaseStudy';
 import { NovoCinemasCaseStudy } from './components/NovoCinemasCaseStudy';
 import { NovoUsherCaseStudy } from './components/NovoUsherCaseStudy';
+import { ProjectCaseStudy } from './components/ProjectCaseStudy';
+import { CreativeProjectsPage } from './components/MoreProjects';
+import { getProjectBySlug, PROJECTS } from './lib/projectsData';
 import { audioManager } from './lib/audioManager';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -28,38 +31,30 @@ export const useLenis = () => useContext(LenisContext);
 const App: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [assetsLoaded, setAssetsLoaded] = useState(false);
-  const [view, setView] = useState<'home' | 'project' | 'work' | 'arzen' | 'dp' | 'novo' | 'novousher'>('home');
+  const [view, setView] = useState<'home' | 'project' | 'work' | 'arzen' | 'dp' | 'novo' | 'novousher' | 'case-study' | 'all-projects'>('home');
+  const [activeProjectSlug, setActiveProjectSlug] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
   const mainRef = useRef<HTMLDivElement>(null);
   const lenisRef = useRef<Lenis | null>(null);
   const rafIdRef = useRef<number | null>(null);
 
-  // Preload assets
+  // Preload critical above-the-fold project cover images (never block entry on large audio!)
   useEffect(() => {
     const imagesToPreload = [
-      '/images/arzen.png',
-      '/images/dp.png',
-      '/images/novo.png',
+      ...PROJECTS.map((p) => p.coverImage),
       '/work_in_progress.png'
     ];
 
-    const audiosToPreload = [
-      '/audios/site-song.mp3',
-      '/audios/particle-morph-4.mp3'
-    ];
-
     let loadedImages = 0;
-    let loadedAudios = 0;
     const totalImages = imagesToPreload.length;
-    const totalAudios = audiosToPreload.length;
 
     const checkAllLoaded = () => {
-      if (loadedImages === totalImages && loadedAudios === totalAudios) {
+      if (loadedImages >= totalImages) {
         setAssetsLoaded(true);
       }
     };
 
-    if (totalImages === 0 && totalAudios === 0) {
+    if (totalImages === 0) {
       setAssetsLoaded(true);
       return;
     }
@@ -71,22 +66,9 @@ const App: React.FC = () => {
       img.onerror = () => { loadedImages++; checkAllLoaded(); };
     });
 
-    audiosToPreload.forEach(src => {
-      const sound = audioManager.getSound(src);
-      if (sound.state() === 'loaded') {
-        loadedAudios++;
-        checkAllLoaded();
-      } else {
-        sound.once('load', () => {
-          loadedAudios++;
-          checkAllLoaded();
-        });
-        sound.once('loaderror', () => {
-          loadedAudios++;
-          checkAllLoaded();
-        });
-      }
-    });
+    // Safety cap so slow networks never trap users on the loader
+    const safetyTimer = setTimeout(() => setAssetsLoaded(true), 2500);
+    return () => clearTimeout(safetyTimer);
   }, []);
 
   // Initialize Lenis once on mount
@@ -103,7 +85,7 @@ const App: React.FC = () => {
     });
 
     lenisRef.current = lenis;
-    gsap.config({ force3D: false });
+    gsap.config({ force3D: true });
 
     // Sync Lenis with GSAP ScrollTrigger
     lenis.on('scroll', ScrollTrigger.update);
@@ -213,6 +195,18 @@ const App: React.FC = () => {
       // Keep hash routing (/#work) for sections on the home page so scroll still works
       // Move full page navigations to actual paths (/arzen, /dp, etc.)
       
+      if (path === '/creative-projects' || path === '/creative-projects/' || path === '/projects' || path === '/projects/') {
+        setView('all-projects');
+        return;
+      }
+      if (path.startsWith('/projects/')) {
+        const slug = path.replace('/projects/', '').replace(/\/$/, '');
+        if (getProjectBySlug(slug)) {
+          setActiveProjectSlug(slug);
+          setView('case-study');
+          return;
+        }
+      }
       if (path === '/project') {
         setView('project');
       } else if (path === '/arzen') {
@@ -292,7 +286,11 @@ const App: React.FC = () => {
           <NovoCinemasCaseStudy />
         ) : view === 'novousher' ? (
           <NovoUsherCaseStudy />
-        ): (
+        ) : view === 'all-projects' ? (
+          <CreativeProjectsPage />
+        ) : view === 'case-study' && activeProjectSlug && getProjectBySlug(activeProjectSlug) ? (
+          <ProjectCaseStudy project={getProjectBySlug(activeProjectSlug)!} />
+        ) : (
           <div
             ref={mainRef}
             className="relative z-10 w-full"

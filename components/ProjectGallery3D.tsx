@@ -13,44 +13,33 @@ import * as THREE from 'three';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { audioManager } from '../lib/audioManager';
+import { PROJECTS } from '../lib/projectsData';
 
 // Register GSAP plugin
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
 }
 const projects = [
+  ...PROJECTS.map((p) => ({
+    slug: p.slug,
+    title: p.galleryTitle,
+    category: p.category,
+    image: p.coverImage,
+    year: p.year,
+    description: p.galleryDesc,
+    link: `projects/${p.slug}`,
+    cta: "CLICK TO VIEW STUDY ↗",
+  })),
   {
-    title: "ARZEN",
-    category: "FULL STACK DEVELOPMENT",
-    image: "/images/arzen.png",
-    year: "2025",
-    description: "A deep dive into generative art and interactive shaders.",
-    link: "arzen"
+    slug: 'creative-projects',
+    title: 'CREATIVE\nPROJECTS',
+    category: 'ARCHIVE & EXPERIMENTS',
+    image: '/images/image.png',
+    year: '2026',
+    description: 'Explore all my recent creative projects, experiments, and innovative software creations.',
+    link: 'creative-projects',
+    cta: 'VIEW ALL PROJECTS ↗',
   },
-  {
-    title: "DYNAMIC PRICING",
-    category: "FULL STACK DEVELOPMENT",
-    image: "/images/dp.png",
-    year: "2025",
-    description: "Exploring the intersection of physics and digital motion.",
-    link: "dp"
-  },
-  {
-    title: "NOVO",
-    category: "FLUTTER APP",
-    image: "/images/novo.png",
-    year: "2025",
-    description: "Modern design systems for complex data visualization.",
-    link: "novo"
-  },
-  {
-    title: "Inseat",
-    category: "ARCHITECTURAL",
-    image: "/images/novo.png",
-    year: "2025",
-    description: "Minimalist architectural concepts in virtual space.",
-    link: "novousher"
-  }
 ];
 
 const WallCanvas = ({ project, index, onHover, isMobile }: { project: any, index: number, onHover: (hovered: boolean) => void, isMobile?: boolean }) => {
@@ -60,25 +49,38 @@ const WallCanvas = ({ project, index, onHover, isMobile }: { project: any, index
   const rotationY = isLeft ? Math.PI / 2 : -Math.PI / 2;
 
   const textGroupRef = useRef<THREE.Group>(null);
+  const textMaterialsRef = useRef<THREE.Material[]>([]);
+  const worldPosVec = useMemo(() => new THREE.Vector3(xPos, 0, zPos), [xPos, zPos]);
 
-  useFrame((state) => {
-    // Determine opacity based on true 3D distance to the canvas
-    const distToCanvas = state.camera.position.distanceTo(new THREE.Vector3(xPos, 0, zPos));
-    let targetOpacity = 0;
-    
-    // Fade in text as camera gets close and squares up with the wall
-    if (distToCanvas <= 12) {
-       if (distToCanvas > 8) targetOpacity = 1 - (distToCanvas - 8) / 4; 
-       else targetOpacity = 1;
-    }
-
+  useEffect(() => {
+    const mats: THREE.Material[] = [];
     if (textGroupRef.current) {
       textGroupRef.current.traverse((child: any) => {
         if (child.isMesh && child.material) {
-          child.material.opacity = THREE.MathUtils.lerp(child.material.opacity || 0, targetOpacity, 0.1);
           child.material.transparent = true;
+          mats.push(child.material);
         }
       });
+    }
+    textMaterialsRef.current = mats;
+  }, [isMobile]);
+
+  useFrame((state) => {
+    // Determine opacity based on true 3D distance to the canvas (no per-frame Vector3 alloc or traverse)
+    const distToCanvas = state.camera.position.distanceTo(worldPosVec);
+    let targetOpacity = 0;
+
+    if (distToCanvas <= 12) {
+      if (distToCanvas > 8) targetOpacity = 1 - (distToCanvas - 8) / 4;
+      else targetOpacity = 1;
+    }
+
+    const mats = textMaterialsRef.current;
+    for (let i = 0; i < mats.length; i++) {
+      const mat: any = mats[i];
+      if (Math.abs((mat.opacity || 0) - targetOpacity) > 0.005) {
+        mat.opacity = THREE.MathUtils.lerp(mat.opacity || 0, targetOpacity, 0.12);
+      }
     }
   });
 
@@ -95,16 +97,8 @@ const WallCanvas = ({ project, index, onHover, isMobile }: { project: any, index
       onClick={(e) => {
         e.stopPropagation();
         if (project.link) {
-          // Push state for route navigation instead of hash
           window.history.pushState({}, '', `/${project.link}`);
-          
-          // Reset cursor state
           window.dispatchEvent(new CustomEvent('PROJECT_HOVER_END'));
-          
-          // Note: By using hash navigation, the ProjectGallery3D component 
-          // might unmount depending on your App.tsx logic. 
-          // If the audio stops, it's because the 'unload()' in the cleanup 
-          // function of ProjectGallery3D is being called.
         }
       }}
       onPointerOver={() => {
@@ -144,38 +138,75 @@ const WallCanvas = ({ project, index, onHover, isMobile }: { project: any, index
       <group position={[textX, textYOffset, 0.15]} ref={textGroupRef}>
         {/* Top Boundary Line - Desktop only */}
         {!isMobile && (
-          <mesh position={[textOffsetX + (isLeft ? 0.75 : -0.75), 1.8, 0]}>
+          <mesh position={[textOffsetX + (isLeft ? 0.75 : -0.75), 1.85, 0]}>
             <planeGeometry args={[1.5, 0.015]} />
             <meshBasicMaterial color="#111" transparent opacity={0.8} />
           </mesh>
         )}
         
         {/* Title */}
-        {/* Title */}
-        <Text fontSize={isMobile ? 0.45 : 0.35} color="#111" anchorX={anchor} anchorY="top" position={[textOffsetX,isMobile ? 0.95 : 1.5, 0]} outlineWidth={0.005} outlineColor="#111">
+        <Text
+          fontSize={isMobile ? 0.34 : 0.28}
+          color="#111"
+          anchorX={anchor}
+          anchorY="top"
+          position={[textOffsetX, isMobile ? 0.95 : 1.55, 0]}
+          maxWidth={isMobile ? 3.8 : 2.8}
+          lineHeight={1.12}
+          textAlign={textAlignStr}
+          outlineWidth={0.004}
+          outlineColor="#111"
+        >
           {project.title}
         </Text>
 
         {/* Category & Specs */}
-        <Text fontSize={isMobile ? 0.16 : 0.12} color="#666" anchorX={anchor} anchorY="top" position={[textOffsetX, isMobile ? 0.38 : 1.05, 0]} letterSpacing={0.1}>
+        <Text
+          fontSize={isMobile ? 0.14 : 0.11}
+          color="#666"
+          anchorX={anchor}
+          anchorY="top"
+          position={[textOffsetX, isMobile ? 0.15 : 0.72, 0]}
+          maxWidth={isMobile ? 3.8 : 2.8}
+          letterSpacing={0.08}
+          textAlign={textAlignStr}
+        >
           {project.category} / {project.year}
         </Text>
 
         {/* Description */}
-        <Text fontSize={isMobile ? 0.18 : 0.15} color="#444" anchorX={anchor} anchorY="top" position={[textOffsetX, isMobile ? 0.15 : 0.75, 0]} maxWidth={isMobile ? 4.0 : 2.2} lineHeight={1.5} textAlign={textAlignStr}>
+        <Text
+          fontSize={isMobile ? 0.16 : 0.135}
+          color="#444"
+          anchorX={anchor}
+          anchorY="top"
+          position={[textOffsetX, isMobile ? -0.15 : 0.42, 0]}
+          maxWidth={isMobile ? 3.8 : 2.6}
+          lineHeight={1.45}
+          textAlign={textAlignStr}
+        >
           {project.description}
         </Text>
 
         {/* Click to Explore Button/Pill */}
-        <group position={[textOffsetX + (isMobile ? 0 : isLeft ? 1 : -1), isMobile ? -0.6 : -0.2, 0]}>
+        <group position={[textOffsetX + (isMobile ? 0 : isLeft ? 1.25 : -1.25), isMobile ? -1.05 : -0.82, 0]}>
           {!isMobile && (
             <mesh position={[0, 0, -0.01]}>
-               <planeGeometry args={[2, 0.35]} />
-               <meshBasicMaterial color="#111" transparent opacity={0.8} />
+              <planeGeometry args={[2.55, 0.38]} />
+              <meshBasicMaterial color="#111" transparent opacity={0.92} />
             </mesh>
           )}
-          <Text fontSize={isMobile ? 0.15 : 0.11} color={isMobile ? "#111" : "#fff"} anchorX="center" anchorY="middle" position={[0, 0, 0]} letterSpacing={0.15} outlineWidth={0.005} outlineColor={isMobile ? "#111" : "#fff"}>
-            CLICK TO VIEW STUDY ↗
+          <Text
+            fontSize={isMobile ? 0.14 : 0.1}
+            color={isMobile ? "#111" : "#fff"}
+            anchorX="center"
+            anchorY="middle"
+            position={[0, 0, 0]}
+            letterSpacing={0.14}
+            outlineWidth={0.003}
+            outlineColor={isMobile ? "#111" : "#fff"}
+          >
+            {project.cta || "CLICK TO VIEW STUDY ↗"}
           </Text>
         </group>
       </group>

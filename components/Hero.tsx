@@ -32,28 +32,25 @@ export const Hero: React.FC = () => {
         ease: "power4.inOut"
       },'-=1.5');
 
-      // Mouse move interaction for contour layers
+      // Mouse move interaction for contour layers (quickTo avoids creating 7 tweens per pixel)
       const layers = gsap.utils.toArray<HTMLElement>(".contour-layer");
+      const layerSetters = layers.map((layer) => ({
+        xTo: gsap.quickTo(layer, "x", { duration: 0.7, ease: "power3.out" }),
+        yTo: gsap.quickTo(layer, "y", { duration: 0.7, ease: "power3.out" }),
+      }));
       
       const handleMouseMove = (e: MouseEvent) => {
-        const { clientX, clientY } = e;
-        const xPos = (clientX / window.innerWidth - 0.5);
-        const yPos = (clientY / window.innerHeight - 0.5);
+        const xPos = e.clientX / window.innerWidth - 0.5;
+        const yPos = e.clientY / window.innerHeight - 0.5;
 
-        layers.forEach((layer, index) => {
-          const depthMultiplier = (index + 1) * 40; 
-          
-          gsap.to(layer, {
-            x: xPos * depthMultiplier,
-            y: yPos * depthMultiplier,
-            duration: 0.8, 
-            ease: "power3.out",
-            overwrite: "auto"
-          });
+        layerSetters.forEach((setter, index) => {
+          const depthMultiplier = (index + 1) * 40;
+          setter.xTo(xPos * depthMultiplier);
+          setter.yTo(yPos * depthMultiplier);
         });
       };
 
-      window.addEventListener("mousemove", handleMouseMove);
+      window.addEventListener("mousemove", handleMouseMove, { passive: true });
       return () => window.removeEventListener("mousemove", handleMouseMove);
     }, containerRef);
 
