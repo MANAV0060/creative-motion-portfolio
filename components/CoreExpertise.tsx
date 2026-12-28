@@ -4,7 +4,7 @@ import { motion, AnimatePresence } from "motion/react"
 import { Howl, Howler } from "howler"
 import { audioManager } from "../lib/audioManager"
 
-type ShapeType = "v0" | "code" | "flutter" | "3d"
+type ShapeType = "v0" | "code" | "engineering" | "3d"
 
 interface TechBadgeProps {
   icon: string;
@@ -49,12 +49,12 @@ const sectionBadges = {
     { icon: 'redis', name: 'Redis', x: '65%', y: '68%', delay: 0.4 },
     { icon: 'kubernetes', name: 'K8s', x: '40%', y: '72%', delay: 0.5 },
   ],
-  flutter: [
-    { icon: 'flutter', name: 'Flutter', x: '8%', y: '22%', delay: 0.1 },
-    { icon: 'dart', name: 'Dart',  x: '43%', y: '28%', delay: 0.2 },
-    { icon: 'firebase', name: 'Firebase', x: '76%', y: '48%', delay: 0.3 },
-    { icon: 'android', name: 'Android', x: '35%', y: '72%', delay: 0.4 },
-    { icon: 'apple', name: 'iOS', x: '66%', y: '65%', delay: 0.5 },
+  engineering: [
+    { icon: 'openjdk', name: 'Java', x: '8%', y: '22%', delay: 0.1 },
+    { icon: 'springboot', name: 'Spring Boot', x: '43%', y: '26%', delay: 0.2 },
+    { icon: 'python', name: 'Python', x: '76%', y: '46%', delay: 0.3 },
+    { icon: 'postgresql', name: 'PostgreSQL', x: '26%', y: '72%', delay: 0.4 },
+    { icon: 'swagger', name: 'Swagger', x: '66%', y: '66%', delay: 0.5 },
   ],
   "3d": [
     { icon: 'threedotjs', name: 'Three.js', x: '8%', y: '22%', delay: 0.1 },
@@ -74,7 +74,7 @@ export const CoreExpertise: React.FC = () => {
   const soundRef = useRef<Howl | null>(null)
   const sectionRefs = {
     code: useRef<HTMLDivElement>(null),
-    flutter: useRef<HTMLDivElement>(null),
+    engineering: useRef<HTMLDivElement>(null),
     "3d": useRef<HTMLDivElement>(null),
   }
 
@@ -279,16 +279,22 @@ export const CoreExpertise: React.FC = () => {
     return s * Math.sqrt(d);
   };
 
-  const distFlutter = (px: number, py: number) => {
-    const shiftY = 0.1;
-    const y = py - shiftY;
-    return Math.min(
-      sdPolygon(px, y, [[-0.8, 0.0], [-0.4, 0.0], [0.4, 0.8], [0.0, 0.8]]),
-      Math.min(
-        sdPolygon(px, y, [[-0.2, -0.6], [0.2, -0.6], [0.6, -0.2], [0.2, -0.2]]),
-        sdPolygon(px, y, [[-0.2, -0.6], [0.2, -0.6], [0.6, -1.0], [0.2, -1.0]])
-      )
-    );
+  // Precision 8-tooth 3D gear SDF (outer machined teeth + solid rim + center shaft bore)
+  const distGear = (px: number, py: number) => {
+    const r = Math.hypot(px, py);
+    const angle = Math.atan2(py, px);
+    const teeth = 8;
+    const wave = Math.cos(angle * teeth);
+    // Tapered machined tooth profile
+    const toothExt = Math.max(-1, Math.min(1, wave * 2.2)) * 0.5 + 0.5;
+    const outerRadius = 0.56 + toothExt * 0.16;
+    const innerHole = 0.24;
+    const dOuter = r - outerRadius;
+    const dInner = innerHole - r;
+    const gearRing = Math.max(dOuter, dInner);
+    // Thin decorative inner flange ring around the shaft
+    const dFlange = Math.max(r - 0.38, 0.32 - r);
+    return Math.min(gearRing, dFlange);
   };
 
   const dist3D = (px: number, py: number) => {
@@ -328,7 +334,7 @@ export const CoreExpertise: React.FC = () => {
   const getDist = (shape: ShapeType, px: number, py: number) => {
     switch (shape) {
       case "code": return distCode(px, py);
-      case "flutter": return distFlutter(px, py);
+      case "engineering": return distGear(px, py);
       case "3d": return dist3D(px, py);
       default: return distV0(px, py);
     }
@@ -606,14 +612,14 @@ export const CoreExpertise: React.FC = () => {
             </section>
 
             <section
-              id="flutter"
-              ref={sectionRefs.flutter}
+              id="engineering"
+              ref={sectionRefs.engineering}
               className="min-h-[75vh] md:min-h-screen flex flex-col justify-center py-16 md:py-20 relative tech-section-container overflow-x-clip"
             >
               <AnimatePresence>
-                {currentShape === "flutter" && sectionBadges.flutter.map((badge, i) => (
+                {currentShape === "engineering" && sectionBadges.engineering.map((badge, i) => (
                   <TechBadge
-                    key={`flutter-${i}`}
+                    key={`engineering-${i}`}
                     icon={badge.icon}
                     name={badge.name}
                     x={badge.x}
@@ -624,14 +630,14 @@ export const CoreExpertise: React.FC = () => {
               </AnimatePresence>
               <div className="flex items-center gap-4 mb-8 opacity-40">
                 <span className="w-10 h-[1px] bg-black"></span>
-                <span className="text-[11px] uppercase tracking-[0.4em] font-bold">02 / Framework</span>
+                <span className="text-[11px] uppercase tracking-[0.4em] font-bold">02 / Engineering</span>
               </div>
               <h1 className="text-5xl sm:text-6xl md:text-[7rem] lg:text-[9rem] font-anton tracking-tighter leading-[0.95] mb-6 md:mb-8">
-                FLUTTER CROSS<br />
-                PLATFORM
+                SOFTWARE<br />
+                ENGINEERING
               </h1>
               <p className="text-lg md:text-xl max-w-md leading-relaxed opacity-60 font-medium">
-                Crafting beautiful, natively compiled applications for mobile, web, and desktop from a single codebase.
+                Designing clean, scalable software systems, REST APIs, and robust backend architectures built for real-world reliability.
               </p>
             </section>
 
