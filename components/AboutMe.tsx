@@ -4,14 +4,14 @@ import { motion, useScroll, useTransform, useSpring } from 'motion/react';
 import { LucideArrowDown } from 'lucide-react';
 
 const IMAGES = [
-  '/images/1.jpg',
-  '/images/2.jpg',
-  '/images/3.jpg',
-  '/images/4.jpg',
-  '/images/5.jpg',
-  '/images/6.jpg',
-  '/images/7.jpg',
-  '/images/8.jpg',
+  '/images/1.webp',
+  '/images/2.webp',
+  '/images/3.webp',
+  '/images/4.webp',
+  '/images/5.webp',
+  '/images/6.webp',
+  '/images/7.webp',
+  '/images/8.webp',
 ];
 
 export const AboutMe: React.FC = () => {
@@ -164,7 +164,7 @@ function ScrollImage({ src, index, total, progress }: ScrollImageProps) {
       <img 
         src={src} 
         alt={`About ${index}`} 
-        loading="lazy"
+        loading="eager"
         decoding="async"
         className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
         referrerPolicy="no-referrer"

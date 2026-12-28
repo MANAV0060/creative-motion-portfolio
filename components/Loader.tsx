@@ -62,27 +62,17 @@ const TextRing: React.FC<RingProps> = ({ text, radius, yOffset, fontSize, fontWe
 
 export const Loader: React.FC<LoaderProps> = ({ onComplete, isLoading = true }) => {
   const [progress, setProgress] = useState(0);
-  const [showAudioPrompt, setShowAudioPrompt] = useState(false);
-  const [hasStartedAnimation, setHasStartedAnimation] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   const masterRingRef = useRef<HTMLDivElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
   const timelineRef = useRef<gsap.core.Timeline | null>(null);
-
-  const startLoaderAnimation = (withAudio: boolean) => {
-    audioManager.setMuted(!withAudio);
-    setShowAudioPrompt(false);
-    setHasStartedAnimation(true);
-    // Reset cursor state after interaction
-    window.dispatchEvent(new CustomEvent('PROJECT_HOVER_END'));
-  };
+  const isLoadingRef = useRef(isLoading);
 
   useEffect(() => {
-    if (!hasStartedAnimation) {
-      setShowAudioPrompt(true);
-      return;
-    }
+    isLoadingRef.current = isLoading;
+  }, [isLoading]);
 
+  useEffect(() => {
     const ctx = gsap.context(() => {
       // 1. Initial Setup
       // We override the final state with the initial offscreen state
@@ -161,25 +151,25 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete, isLoading = true }) 
         }
       }, "+=0.4");
 
-      // Progress animation — snappy entry so users reach the portfolio quickly
+      // Progress animation — matches the original full 3D ring morph timing
       gsap.to({}, {
-        duration: 1.8,
+        duration: 5,
         onUpdate: function() {
           const val = Math.round(this.progress() * 99);
           setProgress(val);
         },
         onComplete: () => {
           const checkLoading = () => {
-            if (!isLoading) {
+            if (!isLoadingRef.current) {
               setProgress(100);
               gsap.to(containerRef.current, {
                 opacity: 0,
-                duration: 0.55,
-                ease: 'power3.inOut',
+                duration: 1.2,
+                ease: 'power4.inOut',
                 onComplete: onComplete,
               });
             } else {
-              gsap.delayedCall(0.15, checkLoading);
+              gsap.delayedCall(0.5, checkLoading);
             }
           };
           checkLoading();
@@ -192,7 +182,7 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete, isLoading = true }) 
     }, containerRef);
 
     return () => ctx.revert();
-  }, [onComplete, hasStartedAnimation, isLoading]);
+  }, [onComplete]);
 
   return (
     <div 
@@ -200,31 +190,12 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete, isLoading = true }) 
       className="fixed inset-0 z-[100] flex items-center justify-center bg-[#f8f8f8] overflow-hidden cursor-none"
       style={{ fontFamily: 'Inter, Helvetica, sans-serif' }}
     >
-      {showAudioPrompt ? (
-        <div className="z-[110] flex flex-col items-center gap-8 p-8 text-center pointer-events-auto cursor-none">
-          <h2 className="text-2xl font-black uppercase tracking-tighter">Sound Experience?</h2>
-          <div className="flex gap-4">
-            <button 
-              onClick={() => startLoaderAnimation(true)}
-              className="px-8 py-3 bg-black text-white hover:bg-gray-800 transition-colors font-bold uppercase text-sm tracking-widest"
-            >
-              Enable
-            </button>
-            <button 
-              onClick={() => startLoaderAnimation(false)}
-              className="px-8 py-3 border-2 border-black text-black hover:bg-black hover:text-white transition-all font-bold uppercase text-sm tracking-widest"
-            >
-              Skip
-            </button>
-          </div>
-        </div>
-      ) : (
-        <div className="relative w-[500px] h-[500px] perspective-[1200px] flex items-center justify-center">
-          <div ref={tiltRef} className="relative w-full h-full transform-style-3d flex items-center justify-center">
-            <div 
-              ref={masterRingRef} 
-              className="relative w-full h-full transform-style-3d flex items-center justify-center"
-            >
+      <div className="relative w-[500px] h-[500px] perspective-[1200px] flex items-center justify-center">
+        <div ref={tiltRef} className="relative w-full h-full transform-style-3d flex items-center justify-center">
+          <div 
+            ref={masterRingRef} 
+            className="relative w-full h-full transform-style-3d flex items-center justify-center"
+          >
             {/* Top Ring - Lighter/Smaller */}
             <TextRing 
               text="CREATIVE DESIGN · MOTION · EXPERIENCE · " 
@@ -256,12 +227,11 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete, isLoading = true }) 
           </div>
         </div>
 
-          {/* Centered Progress Percentage at the bottom */}
-          <div className="absolute bottom-10 w-full text-center text-black text-2xl font-black tracking-tighter">
-            {progress}%
-          </div>
+        {/* Centered Progress Percentage at the bottom */}
+        <div className="absolute bottom-10 w-full text-center text-black text-2xl font-black tracking-tighter">
+          {progress}%
         </div>
-      )}
+      </div>
     </div>
   );
 };

@@ -17,6 +17,7 @@ import { ArzenCaseStudy } from './components/ArzenCaseStudy';
 import { DynamicPricingCaseStudy } from './components/DynamicPricingCaseStudy';
 import { NovoCinemasCaseStudy } from './components/NovoCinemasCaseStudy';
 import { NovoUsherCaseStudy } from './components/NovoUsherCaseStudy';
+import { Volume2, VolumeX } from 'lucide-react';
 import { ProjectCaseStudy } from './components/ProjectCaseStudy';
 import { CreativeProjectsPage } from './components/MoreProjects';
 import { getProjectBySlug, PROJECTS } from './lib/projectsData';
@@ -31,6 +32,7 @@ export const useLenis = () => useContext(LenisContext);
 const App: React.FC = () => {
   const [isLoading, setIsLoading] = useState(true);
   const [assetsLoaded, setAssetsLoaded] = useState(false);
+  const [isMuted, setIsMuted] = useState(false);
   const [view, setView] = useState<'home' | 'project' | 'work' | 'arzen' | 'dp' | 'novo' | 'novousher' | 'case-study' | 'all-projects'>('home');
   const [activeProjectSlug, setActiveProjectSlug] = useState<string | null>(null);
   const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
@@ -38,9 +40,54 @@ const App: React.FC = () => {
   const lenisRef = useRef<Lenis | null>(null);
   const rafIdRef = useRef<number | null>(null);
 
+  // Background music: auto-start immediately, unlock on first gesture if browser blocks autoplay
+  useEffect(() => {
+    const soundPath = '/audios/site-song.mp3';
+    const sound = audioManager.getSound(soundPath, {
+      loop: true,
+      volume: 0.45,
+      html5: true,
+      preload: true,
+    });
+
+    const tryPlay = () => {
+      if (!audioManager.isMuted() && !sound.playing()) {
+        sound.play();
+      }
+    };
+
+    tryPlay();
+
+    const unlock = () => {
+      tryPlay();
+      document.removeEventListener('pointerdown', unlock);
+      document.removeEventListener('keydown', unlock);
+    };
+
+    document.addEventListener('pointerdown', unlock, { passive: true });
+    document.addEventListener('keydown', unlock, { passive: true });
+
+    return () => {
+      document.removeEventListener('pointerdown', unlock);
+      document.removeEventListener('keydown', unlock);
+    };
+  }, []);
+
+  const toggleMusic = () => {
+    const nextMuted = !isMuted;
+    setIsMuted(nextMuted);
+    audioManager.setMuted(nextMuted);
+    const sound = audioManager.getSound('/audios/site-song.mp3');
+    if (!nextMuted && !sound.playing()) {
+      sound.play();
+    }
+  };
+
   // Preload critical above-the-fold project cover images (never block entry on large audio!)
   useEffect(() => {
     const imagesToPreload = [
+      '/images/6.webp',
+      '/images/ms.png',
       ...PROJECTS.map((p) => p.coverImage),
       '/work_in_progress.png'
     ];
@@ -247,36 +294,19 @@ const App: React.FC = () => {
 
   const handleLoadingComplete = () => {
     setIsLoading(false);
-    
-    // Entry animation for main content
+
+    // Page is already rendered & visible behind the fading Loader — do NOT reset opacity to 0
+    // (that caused a brief white flash). Just refresh ScrollTrigger cleanly once the overlay exits.
     requestAnimationFrame(() => {
-      gsap.fromTo(
-        mainRef.current,
-        { opacity: 0, y: 30 },
-        { 
-          opacity: 1, 
-          y: 0, 
-          duration: 1.2, 
-          ease: 'power3.out',
-          clearProps: 'transform,willChange',
-          onComplete: () => {
-             // CRITICAL: Ensure all scroll triggers are measured after initial load
-             // This solves the issue where refreshing on a case study works, but navigating doesn't.
-             setTimeout(() => {
-                 ScrollTrigger.refresh(true);
-             }, 300);
-          }
-        }
-      );
+      ScrollTrigger.refresh(true);
     });
   };
 
   return (
     <LenisContext.Provider value={lenisRef.current}>
       <div className="relative min-h-screen bg-white text-black">
-        {isLoading ? (
-          <Loader onComplete={handleLoadingComplete} isLoading={!assetsLoaded} />
-        ) : view === 'project' || view === 'work' ? (
+        {/* Render page immediately behind the Loader overlay so 3D canvases, shaders & hero images warm up during the loader instead of freezing on exit */}
+        {view === 'project' || view === 'work' ? (
           <ProjectShowcase />
         ) : view === 'arzen' ? (
           <ArzenCaseStudy />
@@ -307,8 +337,32 @@ const App: React.FC = () => {
           </div>
         )}
 
+        {isLoading && (
+          <Loader onComplete={handleLoadingComplete} isLoading={!assetsLoaded} />
+        )}
+
         {/* Subtle Noise Texture Overlay */}
         {/* <div className="fixed inset-0 pointer-events-none z-50 opacity-[0.05] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div> */}
+
+        {/* Floating Music Mute / Unmute Toggle */}
+        <button
+          onClick={toggleMusic}
+          aria-label={isMuted ? 'Enable music' : 'Mute music'}
+          title={isMuted ? 'Enable music' : 'Mute music'}
+          className="fixed bottom-6 right-6 z-[90] flex items-center gap-2 px-4 py-2.5 rounded-full bg-black text-white text-[10px] font-black uppercase tracking-[0.2em] shadow-xl border border-white/15 hover:bg-black/80 transition-all cursor-pointer"
+        >
+          {isMuted ? (
+            <>
+              <VolumeX className="w-3.5 h-3.5" />
+              <span>Sound Off</span>
+            </>
+          ) : (
+            <>
+              <Volume2 className="w-3.5 h-3.5" />
+              <span>Sound On</span>
+            </>
+          )}
+        </button>
 
         {!isMobile && <Cursor />}
       </div>

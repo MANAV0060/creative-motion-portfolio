@@ -531,11 +531,7 @@ export const ProjectGallery3D = () => {
             console.log('🚶 SCROLL OUT (Bottom): Continuing play (as requested)');
           },
           onLeaveBack: () => {
-            console.log('🏃 SCROLL OUT (Top): Pausing');
-            const isNavigatingAway = window.location.pathname !== '/' && window.location.pathname !== '/project';
-            if (!unmounting && !isNavigatingAway) {
-              audioManager.pause(soundPath);
-            }
+            // Music now plays globally with the floating mute/unmute toggle in App.tsx
           }
         });
 

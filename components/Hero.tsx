@@ -113,8 +113,11 @@ export const Hero: React.FC = () => {
           >
             <div className="hero-image absolute left-[18%] bottom-4 w-[14vw] h-[18vw] z-10 overflow-hidden shadow-[20px_20px_60px_rgba(0,0,0,0.2)]">
               <img 
-                src='/images/6.jpg'
-                alt="Abstract Creative" 
+                src='/images/6.webp'
+                alt="Abstract Creative"
+                loading="eager"
+                decoding="sync"
+                fetchPriority="high"
                 className="w-full h-full object-cover grayscale contrast-125 brightness-90"
                 referrerPolicy="no-referrer"
               />
