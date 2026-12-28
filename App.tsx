@@ -344,22 +344,22 @@ const App: React.FC = () => {
         {/* Subtle Noise Texture Overlay */}
         {/* <div className="fixed inset-0 pointer-events-none z-50 opacity-[0.05] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]"></div> */}
 
-        {/* Floating Music Mute / Unmute Toggle */}
+        {/* Floating Music Mute / Unmute Toggle (compact circular icon on phones) */}
         <button
           onClick={toggleMusic}
           aria-label={isMuted ? 'Enable music' : 'Mute music'}
           title={isMuted ? 'Enable music' : 'Mute music'}
-          className="fixed bottom-6 right-6 z-[90] flex items-center gap-2 px-4 py-2.5 rounded-full bg-black text-white text-[10px] font-black uppercase tracking-[0.2em] shadow-xl border border-white/15 hover:bg-black/80 transition-all cursor-pointer"
+          className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-[90] flex items-center justify-center gap-2 w-10 h-10 sm:w-auto sm:h-auto sm:px-4 sm:py-2.5 rounded-full bg-black text-white text-[10px] font-black uppercase tracking-[0.18em] shadow-xl border border-white/15 hover:bg-black/80 transition-all cursor-pointer"
         >
           {isMuted ? (
             <>
-              <VolumeX className="w-3.5 h-3.5" />
-              <span>Sound Off</span>
+              <VolumeX className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+              <span className="hidden sm:inline">Sound Off</span>
             </>
           ) : (
             <>
-              <Volume2 className="w-3.5 h-3.5" />
-              <span>Sound On</span>
+              <Volume2 className="w-4 h-4 sm:w-3.5 sm:h-3.5" />
+              <span className="hidden sm:inline">Sound On</span>
             </>
           )}
         </button>

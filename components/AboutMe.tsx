@@ -29,7 +29,7 @@ export const AboutMe: React.FC = () => {
   });
 
   return (
-    <div id="about-me" className="bg-gradient-to-b from-[#dbdbdb] to-white text-black selection:bg-black selection:text-white md:px-40">
+    <div id="about-me" className="bg-gradient-to-b from-[#dbdbdb] to-white text-black selection:bg-black selection:text-white px-4 sm:px-8 md:px-20 lg:px-40 overflow-x-clip">
       {/* Scroll Animation Section */}
       <section ref={containerRef} className="relative h-[400vh]">
         <div className="sticky top-0 h-screen w-full overflow-hidden flex items-center justify-center">
@@ -53,7 +53,7 @@ export const AboutMe: React.FC = () => {
               style={{ 
                 opacity: useTransform(smoothProgress, [0.7, 0.8], [0, 1]),
               }}
-              className="w-full h-full relative p-8 md:p-16 flex flex-col justify-between isolate"
+              className="w-full h-full relative p-5 sm:p-8 md:p-16 flex flex-col justify-between isolate"
             >
               {/* Top Left: Name */}
               <motion.div
@@ -62,7 +62,7 @@ export const AboutMe: React.FC = () => {
                 }}
                 className="text-black mix-blend-difference"
               >
-                <h2 className="text-[18vw] md:text-[10vw] font-anton tracking-tight leading-[0.9] uppercase">
+                <h2 className="text-[13vw] sm:text-[14vw] md:text-[9vw] font-anton tracking-tight leading-[0.9] uppercase">
                   LET'S COOK<br />SOMETHING
                 </h2>
               </motion.div>
@@ -72,11 +72,11 @@ export const AboutMe: React.FC = () => {
                 style={{ 
                   x: useTransform(smoothProgress, [0.7, 0.9], ["10%", "0%"]),
                 }}
-                className="self-end text-right max-w-lg md:max-w-2xl text-black mix-blend-difference"
+                className="self-end text-right max-w-[92%] sm:max-w-lg md:max-w-2xl text-black mix-blend-difference"
               >
-                <div className="space-y-4 md:space-y-6">
+                <div className="space-y-3 sm:space-y-4 md:space-y-6">
                   <div className="h-[1px] w-16 md:w-32 bg-black ml-auto" />
-                  <p className="text-2xl md:text-5xl font-playfair italic leading-[1.1]">
+                  <p className="text-xl sm:text-2xl md:text-5xl font-playfair italic leading-[1.15]">
                     "Hii! I'm a Creative Developer building high-end digital experiences with code and motion."
                   </p>
                   <div className="space-y-2">
@@ -154,10 +154,10 @@ function ScrollImage({ src, index, total, progress }: ScrollImageProps) {
         position: 'absolute',
         top: '50%',
         left: '50%',
-        marginTop: '-25vh', 
-        marginLeft: '-18.75vh', 
-        width: '37.5vh',
-        height: '50vh',
+        marginTop: 'calc(-1 * min(38vw, 25vh))',
+        marginLeft: 'calc(-1 * min(28.5vw, 18.75vh))',
+        width: 'min(57vw, 37.5vh)',
+        height: 'min(76vw, 50vh)',
       }}
       className="shadow-2xl rounded-sm overflow-hidden border border-black/5 bg-white will-change-transform"
     >

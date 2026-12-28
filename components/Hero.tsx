@@ -168,7 +168,7 @@ export const Hero: React.FC = () => {
         <div className="md:hidden">
           <h1 
             ref={titleRef}
-            className="relative flex flex-col font-anton text-[18vw] leading-[0.95] tracking-tighter text-[#fcfaf2] w-full px-10"
+            className="relative flex flex-col font-anton text-[16vw] sm:text-[18vw] leading-[0.95] tracking-tighter text-[#fcfaf2] w-full px-2 sm:px-6"
             style={{
               textShadow: `
                 1px 1px 0px #d1d1d1,
@@ -195,10 +195,13 @@ export const Hero: React.FC = () => {
           </h1>
 
           {/* Featured Image - Portrait orientation on mobile */}
-          <div className="hero-image mx-auto w-[70vw] h-[90vw] max-w-[300px] max-h-[400px] overflow-hidden shadow-[20px_20px_60px_rgba(0,0,0,0.2)]">
+          <div className="hero-image relative mx-auto mt-6 w-[72vw] h-[94vw] max-w-[300px] max-h-[400px] overflow-hidden shadow-[20px_20px_60px_rgba(0,0,0,0.2)]">
             <img 
-              src='/images/6.jpg'
-              alt="Abstract Creative" 
+              src='/images/6.webp'
+              alt="Abstract Creative"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
               className="w-full h-full object-cover grayscale contrast-125 brightness-90"
               referrerPolicy="no-referrer"
             />
@@ -206,8 +209,8 @@ export const Hero: React.FC = () => {
           </div>
         </div>
 
-        <div className=" -my-18 grid grid-cols-1 md:grid-cols-3 md:gap-12 items-end md:hidden">
-          <div className="hero-svg-container relative flex-1 h-[25vh] pointer-events-none">
+        <div className="mt-2 grid grid-cols-1 md:gap-12 items-end md:hidden">
+          <div className="hero-svg-container relative flex-1 h-[18vh] sm:h-[22vh] pointer-events-none">
                 <svg 
                 viewBox="0 0 1024 512" 
                 className="w-full h-full opacity-80 filter brightness-110"
@@ -238,8 +241,8 @@ export const Hero: React.FC = () => {
                 <g><path className="hero-svg-path" fill="#2d2d2d" d="M 677.5,348.5 C 678.472,350.493 679.805,350.826 681.5,349.5C 682.231,353.797 682.898,358.13 683.5,362.5C 681.859,363.147 680.526,364.147 679.5,365.5C 678.482,360.016 677.816,354.349 677.5,348.5 Z"/></g>
               </svg>
               </div>
-          <div className="hero-meta col-span-1">
-            <p className="text-xs -mt-12 ml-4 md:text-sm text-black/50 leading-relaxed font-bold max-w-xs uppercase tracking-wider">
+          <div className="hero-meta col-span-1 mt-2">
+            <p className="text-xs px-2 sm:px-4 text-black/55 leading-relaxed font-bold max-w-xs uppercase tracking-wider">
               Crafting high-end digital experiences with code and motion.
             </p>
           </div>

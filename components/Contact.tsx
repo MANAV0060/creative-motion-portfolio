@@ -109,7 +109,7 @@ export const IdeologyAndContact: React.FC = () => {
       {/* NEW 100vh IDEOLOGY SECTION */}
       <div className="relative min-h-screen w-full flex flex-col md:flex-row items-stretch">
         {/* Left Side: Thoughts/Ideology */}
-        <div className="w-full md:w-[55%] z-10 bg-white flex flex-col justify-center md:pr-12  py-2 md:py-20 px-8 md:px-70">
+        <div className="w-full md:w-[55%] z-10 bg-white flex flex-col justify-center py-12 md:py-20 px-6 sm:px-10 md:px-12 lg:px-20 xl:px-32">
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -117,11 +117,11 @@ export const IdeologyAndContact: React.FC = () => {
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
             className="max-w-3xl"
           >
-            <div className="flex items-center gap-4 mb-8 opacity-40">
+            <div className="flex items-center gap-4 mb-6 md:mb-8 opacity-40">
               <span className="w-10 h-[1px] bg-black"></span>
               <span className="text-[11px] uppercase tracking-[0.4em] font-bold">Philosophy</span>
             </div>
-            <h2 className="text-7xl md:text-[9rem] font-anton tracking-tighter leading-[0.95] mb-8">
+            <h2 className="text-5xl sm:text-6xl md:text-8xl lg:text-[9rem] font-anton tracking-tighter leading-[0.95] mb-6 md:mb-8">
               IDEOLOGY
             </h2>
             <div className="space-y-6">
@@ -190,14 +190,14 @@ export const IdeologyAndContact: React.FC = () => {
         </motion.div>
 
         {/* Header Area */}
-        <div className="w-full max-w-[1400px] px-8 md:px-20 z-10 flex flex-col md:flex-row justify-between items-end mb-12 md:mb-24">
+        <div className="w-full max-w-[1400px] px-5 sm:px-8 md:px-14 lg:px-20 z-10 flex flex-col lg:flex-row justify-between items-start lg:items-end mb-12 md:mb-24 gap-4">
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
           >
-            <h2 className="text-7xl md:text-[10rem] font-anton tracking-tighter leading-[0.85] mb-4">
+            <h2 className="text-5xl sm:text-6xl md:text-8xl lg:text-[10rem] font-anton tracking-tighter leading-[0.88] mb-4">
               EXPERIENCE
             </h2>
             <div className="flex items-center gap-4 opacity-40">
@@ -211,7 +211,7 @@ export const IdeologyAndContact: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="hidden md:block text-right max-w-xs"
+            className="hidden lg:block text-right max-w-xs"
           >
             <p className="text-xs uppercase tracking-[0.3em] font-black opacity-30 leading-relaxed">
               Computer Engineering undergraduate building full-stack, real-time &amp; AI systems.
@@ -220,7 +220,7 @@ export const IdeologyAndContact: React.FC = () => {
         </div>
 
         {/* Content Grid */}
-        <div className="w-full max-w-[1400px] px-8 md:px-20 z-10 grid grid-cols-1 md:grid-cols-12 gap-12 items-start">
+        <div className="w-full max-w-[1400px] px-5 sm:px-8 md:px-14 lg:px-20 z-10 grid grid-cols-1 md:grid-cols-12 gap-10 md:gap-12 items-start">
 
           {/* Left Column: Education & Core Stack */}
           <div className="md:col-span-5 space-y-10">
@@ -358,7 +358,7 @@ export const IdeologyAndContact: React.FC = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute top-[12%] left-[8%] font-anton text-[9vw] tracking-tighter leading-none text-black z-10"
+          className="absolute top-[10%] md:top-[12%] left-[6%] md:left-[8%] font-anton text-[15vw] md:text-[9vw] tracking-tighter leading-none text-black z-10"
         >
           Design
         </motion.h2>
@@ -367,7 +367,7 @@ export const IdeologyAndContact: React.FC = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute top-[40%] left-[37%]  font-anton text-[9vw] tracking-tighter leading-none text-black z-10"
+          className="absolute top-[42%] md:top-[40%] left-[8%] md:left-[37%] font-anton text-[15vw] md:text-[9vw] tracking-tighter leading-none text-black z-10"
         >
           Develop
         </motion.h2>
@@ -378,7 +378,7 @@ export const IdeologyAndContact: React.FC = () => {
           whileInView={{ opacity: 1, y: 0, rotate: 0 }}
           viewport={{ once: true, margin: "-60px" }}
           transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-          className="absolute top-[18%] right-[8%] md:right-[12%] w-[38vw] md:w-[20vw] aspect-[3/4] z-20"
+          className="absolute top-[16%] md:top-[18%] right-[6%] md:right-[12%] w-[48vw] sm:w-[38vw] md:w-[20vw] aspect-[3/4] z-20"
           style={{ transformOrigin: "top right" }}
         >
           <WaveyImage imageUrl="/images/image.png" />
@@ -390,9 +390,9 @@ export const IdeologyAndContact: React.FC = () => {
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, delay: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute top-[82%] left-[8%] md:left-[12%] max-w-[280px] z-10"
+          className="absolute top-[74%] md:top-[82%] left-[6%] md:left-[12%] max-w-[240px] sm:max-w-[280px] z-10"
         >
-          <p className="text-sm md:text-base leading-relaxed opacity-50 font-medium">
+          <p className="text-sm md:text-base leading-relaxed opacity-55 font-medium">
             I build things that live at the intersection of design and engineering.
           </p>
         </motion.div>
@@ -403,7 +403,7 @@ export const IdeologyAndContact: React.FC = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.9, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-          className="absolute bottom-[5%] right-[10%] font-anton text-[9vw] tracking-tighter leading-none text-black z-10"
+          className="absolute bottom-[8%] md:bottom-[5%] right-[6%] md:right-[10%] font-anton text-[15vw] md:text-[9vw] tracking-tighter leading-none text-black z-10"
         >
           Deliver
         </motion.h2>
@@ -443,9 +443,9 @@ export const IdeologyAndContact: React.FC = () => {
       </div>
 
       {/* ORIGINAL CONTACT SECTION - NO MODEL HERE ANYMORE */}
-      <div id="contact" ref={contactRef} className="relative py-2 md:py-20 px-4 md:px-20 overflow-hidden bg-white min-h-screen flex flex-col justify-between">
+      <div id="contact" ref={contactRef} className="relative py-12 md:py-20 px-5 sm:px-8 md:px-14 lg:px-20 overflow-hidden bg-white min-h-screen flex flex-col justify-between">
         {/* Top Bar: Navigation & Contact */}
-        <div className="relative z-20 flex md:flex-row justify-between items-start mt-4 w-full gap-8 md:gap-0">
+        <div className="relative z-20 flex flex-col md:flex-row justify-between items-start mt-4 w-full gap-8 md:gap-0">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -454,10 +454,10 @@ export const IdeologyAndContact: React.FC = () => {
             className="space-y-4"
           >
             <div className="text-[11px] md:text-[14px] mt-2 uppercase tracking-[0.4em] font-black text-black/20">Navigation</div>
-            <nav className="flex flex-col gap-2 text-[10px] md:text-[11px] font-black uppercase tracking-[0.2em] text-black">
-              <a href="#ideology-and-contact" className="hover:opacity-50 transition-opacity">About</a>
-              <a href="#services" className="hover:opacity-50 transition-opacity">Services</a>
-              <a href="#work" className="hover:opacity-50 transition-opacity">Works</a>
+            <nav className="flex flex-row md:flex-col flex-wrap gap-4 md:gap-2 text-xs md:text-[11px] font-black uppercase tracking-[0.2em] text-black">
+              <a href="#ideology-and-contact" className="py-1 hover:opacity-50 transition-opacity">About</a>
+              <a href="#services" className="py-1 hover:opacity-50 transition-opacity">Services</a>
+              <a href="#work" className="py-1 hover:opacity-50 transition-opacity">Works</a>
             </nav>
           </motion.div>
 
@@ -466,13 +466,13 @@ export const IdeologyAndContact: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-            className="text-right space-y-6 w-full md:w-auto"
+            className="text-left md:text-right space-y-5 w-full md:w-auto"
           >
-            <div className="space-y-1">
-              <div className="text-3xl md:text-6xl font-black tracking-tighter text-black">+91 99679 48185</div>
-              <div className="text-md md:text-3xl font-black tracking-tight text-black/90 break-all">manavsingh060@gmail.com</div>
+            <div className="space-y-1 min-w-0 max-w-full">
+              <div className="text-xl sm:text-4xl md:text-6xl font-black tracking-tighter text-black">+91 99679 48185</div>
+              <div className="text-sm sm:text-xl md:text-3xl font-black tracking-tight text-black/90 break-all sm:break-words">manavsingh060@gmail.com</div>
             </div>
-            <div className="flex justify-end flex-wrap gap-x-6 gap-y-2 text-[16px] md:text-[20px] font-black uppercase tracking-[0.3em]">
+            <div className="flex justify-start md:justify-end flex-wrap gap-x-4 sm:gap-x-5 gap-y-2.5 text-[11px] sm:text-sm md:text-lg font-black uppercase tracking-[0.14em] sm:tracking-[0.2em] md:tracking-[0.25em]">
               <a href="https://github.com/MANAV0060" target="_blank" rel="noopener noreferrer" className="hover:opacity-50 transition-opacity"><span className='flex items-center justify-end'>GitHub <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 21 21" fill="none"><path d="M1.81213 19.1203L19.4395 1.43779M5.76584 1.24781L19.6484 1.2279L19.6922 15.1104" stroke="#101010" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"></path></svg></span></a>
               <a href="https://www.linkedin.com/in/manav-singh-196a27399/" target="_blank" rel="noopener noreferrer" className="hover:opacity-50 transition-opacity"><span className='flex items-center justify-end'>LinkedIn <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 21 21" fill="none"><path d="M1.81213 19.1203L19.4395 1.43779M5.76584 1.24781L19.6484 1.2279L19.6922 15.1104" stroke="#101010" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"></path></svg></span></a>
               <a href="https://www.hackerrank.com/profile/manavsingh060" target="_blank" rel="noopener noreferrer" className="hover:opacity-50 transition-opacity"><span className='flex items-center justify-end'>HackerRank <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 21 21" fill="none"><path d="M1.81213 19.1203L19.4395 1.43779M5.76584 1.24781L19.6484 1.2279L19.6922 15.1104" stroke="#101010" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"></path></svg></span></a>
@@ -484,7 +484,7 @@ export const IdeologyAndContact: React.FC = () => {
 
         {/* Main Content: Staggered Massive Text with Gooey Effect */}
         <div
-          className="relative z-10 flex flex-col w-full flex-grow justify-start py-10 pointer-events-none overflow-visible -ml-3"
+          className="relative z-10 flex flex-col w-full flex-grow justify-start py-10 pointer-events-none overflow-visible ml-0 md:-ml-3"
           style={{ filter: `url(#${isMobile ? 'goo-mobile' : 'goo'})` }}
           id="gooey-text"
         >
@@ -495,7 +495,7 @@ export const IdeologyAndContact: React.FC = () => {
               whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[8vh] md:text-[16vw] font-black leading-[0.8] tracking-[-0.06em] uppercase select-none matte-metallic-text"
+              className="text-[19vw] md:text-[16vw] font-black leading-[0.82] tracking-[-0.06em] uppercase select-none matte-metallic-text"
               data-text="Manav"
             >
               Manav
@@ -509,7 +509,7 @@ export const IdeologyAndContact: React.FC = () => {
               whileInView={{ opacity: 1, scale: 1, filter: 'blur(0px)' }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 1.5, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
-              className="text-[8vh] md:text-[16vw] font-black leading-[0.8] tracking-[-0.028em] uppercase select-none matte-metallic-text -mr-4"
+              className="text-[19vw] md:text-[16vw] font-black leading-[0.82] tracking-[-0.028em] uppercase select-none matte-metallic-text mr-0 md:-mr-4"
               data-text="Singh"
             >
               Singh

@@ -53,7 +53,7 @@ const CreativeProjectRow: React.FC<{ project: ArchiveProject }> = ({ project }) 
         </div>
 
         {/* Middle: Description + Tech pills */}
-        <div className="lg:w-[36%] space-y-3 pl-10 lg:pl-0">
+        <div className="lg:w-[36%] space-y-3 pl-0 sm:pl-10 lg:pl-0">
           <p className="text-xs md:text-sm leading-relaxed opacity-65 group-hover:opacity-80">
             {project.description}
           </p>
@@ -70,7 +70,7 @@ const CreativeProjectRow: React.FC<{ project: ArchiveProject }> = ({ project }) 
         </div>
 
         {/* Right: Actions */}
-        <div className="flex items-center gap-2.5 pl-10 lg:pl-0 lg:justify-end shrink-0">
+        <div className="flex flex-wrap items-center gap-2.5 pl-0 sm:pl-10 lg:pl-0 lg:justify-end shrink-0">
           {project.liveUrl && (
             <a
               href={project.liveUrl}
@@ -118,16 +118,16 @@ export const CreativeProjectsPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white text-black selection:bg-black selection:text-white">
       {/* Top Bar */}
-      <header className="sticky top-0 z-40 flex items-center justify-between px-6 md:px-14 py-5 bg-white/90 backdrop-blur-md border-b border-black/10">
+      <header className="sticky top-0 z-40 flex items-center justify-between gap-3 px-4 sm:px-6 md:px-14 py-4 sm:py-5 bg-white/90 backdrop-blur-md border-b border-black/10">
         <button
           onClick={handleBackToWorks}
-          className="group inline-flex items-center gap-2 text-xs font-black uppercase tracking-[0.22em] hover:opacity-65 transition-opacity cursor-pointer"
+          className="group inline-flex items-center gap-2 text-[11px] sm:text-xs font-black uppercase tracking-[0.18em] sm:tracking-[0.22em] hover:opacity-65 transition-opacity cursor-pointer whitespace-nowrap"
         >
           <ArrowLeft className="w-4 h-4 transition-transform group-hover:-translate-x-1" />
-          Back to Works
+          <span>Back<span className="hidden sm:inline"> to Works</span></span>
         </button>
-        <span className="text-[11px] font-black uppercase tracking-[0.25em] opacity-40">
-          {MORE_PROJECTS.length} Creative Projects
+        <span className="text-[10px] sm:text-[11px] font-black uppercase tracking-[0.2em] sm:tracking-[0.25em] opacity-40 whitespace-nowrap">
+          {MORE_PROJECTS.length}<span className="hidden sm:inline"> Creative</span> Projects
         </span>
       </header>
 
@@ -145,7 +145,7 @@ export const CreativeProjectsPage: React.FC = () => {
             Selected Collection &middot; {MORE_PROJECTS.length} Builds
           </p>
           <h1
-            className="relative z-10 select-none font-black leading-[0.9] tracking-[-0.03em] text-[clamp(3.2rem,11vw,9rem)] uppercase mb-6"
+            className="relative z-10 select-none font-black leading-[0.9] tracking-[-0.03em] text-[clamp(2.5rem,11vw,9rem)] uppercase mb-6"
             style={{
               background: 'linear-gradient(180deg, #111 0%, #666 100%)',
               WebkitBackgroundClip: 'text',

@@ -45,13 +45,13 @@
       :root {
         --bg-color: #f0f0f0;
       }
-      body {
+      html, body {
         background-color: var(--bg-color);
         color: #000000;
         font-family: 'Inter', sans-serif;
         width: 100%;
         min-height: 100vh;
-        overflow-x: hidden;
+        overflow-x: clip;
       }
       .font-playfair {
         font-family: 'Playfair Display', serif;
@@ -64,16 +64,15 @@
         color: #000000;
       }
       canvas {
-        touch-action: none;
+        touch-action: pan-y;
       }
       .transform-style-3d {
         transform-style: preserve-3d;
       }
-      * {
-        cursor: none !important;
-      }
-      a, button, .cursor-pointer {
-        cursor: none !important;
+      @media (pointer: fine) and (hover: hover) {
+        *, a, button, .cursor-pointer {
+          cursor: none !important;
+        }
       }
     }
     </style>

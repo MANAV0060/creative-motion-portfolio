@@ -190,7 +190,7 @@ export const Loader: React.FC<LoaderProps> = ({ onComplete, isLoading = true }) 
       className="fixed inset-0 z-[100] flex items-center justify-center bg-[#f8f8f8] overflow-hidden cursor-none"
       style={{ fontFamily: 'Inter, Helvetica, sans-serif' }}
     >
-      <div className="relative w-[500px] h-[500px] perspective-[1200px] flex items-center justify-center">
+      <div className="relative w-[min(92vw,500px)] h-[min(92vw,500px)] perspective-[1200px] flex items-center justify-center scale-[0.72] sm:scale-90 md:scale-100">
         <div ref={tiltRef} className="relative w-full h-full transform-style-3d flex items-center justify-center">
           <div 
             ref={masterRingRef} 

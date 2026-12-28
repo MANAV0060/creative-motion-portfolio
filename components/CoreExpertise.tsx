@@ -569,15 +569,15 @@ export const CoreExpertise: React.FC = () => {
   }
 
   return (
-    <div id="services" className="bg-white text-black font-sans selection:bg-black selection:text-white">
+    <div id="services" className="bg-white text-black font-sans selection:bg-black selection:text-white overflow-x-clip">
       <div className="max-w-[1500px] mx-auto px-4 md:px-6">
         <div className="flex flex-col-reverse md:flex-row relative">
           {/* Left Section: Scrollable Content */}
-          <div className="w-full md:w-[55%] z-10 pr-4 md:pr-12">
+          <div className="w-full md:w-[55%] z-10 pr-0 md:pr-12">
             <section
               id="code"
               ref={sectionRefs.code}
-              className="min-h-screen flex flex-col justify-center py-20 relative tech-section-container"
+              className="min-h-[75vh] md:min-h-screen flex flex-col justify-center py-16 md:py-20 relative tech-section-container overflow-x-clip"
             >
               <AnimatePresence>
                 {currentShape === "code" && sectionBadges.code.map((badge, i) => (
@@ -595,7 +595,7 @@ export const CoreExpertise: React.FC = () => {
                 <span className="w-10 h-[1px] bg-black"></span>
                 <span className="text-[11px] uppercase tracking-[0.4em] font-bold">01 / Development</span>
               </div>
-              <h1 className="text-7xl md:text-[9rem] font-anton tracking-tighter leading-[0.95] mb-8">
+              <h1 className="text-5xl sm:text-6xl md:text-[7rem] lg:text-[9rem] font-anton tracking-tighter leading-[0.95] mb-6 md:mb-8">
                 FULL STACK<br />
                 DEVELOPMENT
               </h1>
@@ -608,7 +608,7 @@ export const CoreExpertise: React.FC = () => {
             <section
               id="flutter"
               ref={sectionRefs.flutter}
-              className="min-h-screen flex flex-col justify-center py-20 relative tech-section-container"
+              className="min-h-[75vh] md:min-h-screen flex flex-col justify-center py-16 md:py-20 relative tech-section-container overflow-x-clip"
             >
               <AnimatePresence>
                 {currentShape === "flutter" && sectionBadges.flutter.map((badge, i) => (
@@ -626,7 +626,7 @@ export const CoreExpertise: React.FC = () => {
                 <span className="w-10 h-[1px] bg-black"></span>
                 <span className="text-[11px] uppercase tracking-[0.4em] font-bold">02 / Framework</span>
               </div>
-              <h1 className="text-7xl md:text-[9rem] font-anton tracking-tighter leading-[0.95] mb-8">
+              <h1 className="text-5xl sm:text-6xl md:text-[7rem] lg:text-[9rem] font-anton tracking-tighter leading-[0.95] mb-6 md:mb-8">
                 FLUTTER CROSS<br />
                 PLATFORM
               </h1>
@@ -638,7 +638,7 @@ export const CoreExpertise: React.FC = () => {
             <section
               id="3d"
               ref={sectionRefs["3d"]}
-              className="min-h-screen flex flex-col justify-center py-20 relative tech-section-container"
+              className="min-h-[75vh] md:min-h-screen flex flex-col justify-center py-16 md:py-20 relative tech-section-container overflow-x-clip"
             >
               <AnimatePresence>
                 {currentShape === "3d" && sectionBadges["3d"].map((badge, i) => (
@@ -656,7 +656,7 @@ export const CoreExpertise: React.FC = () => {
                 <span className="w-10 h-[1px] bg-black"></span>
                 <span className="text-[11px] uppercase tracking-[0.4em] font-bold">03 / Immersive</span>
               </div>
-              <h1 className="text-7xl md:text-[9rem] font-anton tracking-tighter leading-[0.95] mb-8">
+              <h1 className="text-5xl sm:text-6xl md:text-[7rem] lg:text-[9rem] font-anton tracking-tighter leading-[0.95] mb-6 md:mb-8">
                 3D VISUAL<br />
                 EXPERIENCE
               </h1>

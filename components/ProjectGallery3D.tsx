@@ -349,7 +349,7 @@ const Scene = ({ progressRef, onHover, isMobile }: { progressRef: React.RefObjec
       // Pan camera slightly to the opposite wall to get a wider viewing angle of the canvas and text
       // Move even further back on mobile to avoid cutting off the sides
       // Center the camera on mobile and pull back via panX distance to fit the vertical stack (poster + text)
-      const panX = isLeft ? (isMobile ? 3.8 : 2) : (isMobile ? -3.8 : -2);
+      const panX = isLeft ? (isMobile ? 4.2 : 2) : (isMobile ? -4.2 : -2);
       const lookAtY = isMobile ? 0.5 : 0;
 
       if (segmentProgress < 0.45) {
@@ -585,7 +585,7 @@ export const ProjectGallery3D = () => {
                 }}
                 className={`w-full h-full ${isHoveringProject ? 'cursor-pointer' : ''}`}
                 style={{ touchAction: 'pan-y' }}
-                camera={{ position: [0, 0, isMobile ? 12 : 8], fov: isMobile ? 70 : 45 }}
+                camera={{ position: [0, 0, isMobile ? 12 : 8], fov: isMobile ? 76 : 45 }}
               >
               <color attach="background" args={['#dbdbdb']} />
               <ambientLight intensity={1} />

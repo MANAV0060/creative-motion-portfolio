@@ -140,7 +140,7 @@ const ScrollJourney: React.FC<ScrollJourneyProps> = ({ steps, heading, sub, acce
               ref={(el) => {
                 cardRefs.current[i] = el;
               }}
-              className={`absolute w-full flex items-center gap-6 md:gap-24 z-10 ${isMobile ? 'pl-20 pr-6' : ''}`}
+              className={`absolute w-full flex items-center gap-5 md:gap-24 z-10 ${isMobile ? 'pl-14 pr-3 sm:pl-20 sm:pr-6' : ''}`}
               style={{
                 top: `${topPct}%`,
                 transform: 'translateY(-50%)',
@@ -273,37 +273,39 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({ project }) =
 
   return (
     <div ref={rootRef} className="bg-white min-h-screen text-black font-sans" style={{ overflowX: 'clip' }}>
-      {/* Fixed back button */}
-      <button
-        onClick={() => {
-          (window as any).__isInstantNav = true;
-          window.history.pushState({}, '', '/#work');
-        }}
-        className="fixed top-4 left-6 md:left-12 z-50 flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-black/45 hover:text-black transition-colors group cursor-pointer bg-white/80 backdrop-blur px-3 py-1.5 rounded-full border border-black/10"
-      >
-        <span className="transition-transform group-hover:-translate-x-1">&larr;</span> Back
-      </button>
+      {/* Fixed top navigation bar — single flex row prevents any collision down to 320px */}
+      <div className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between gap-2 px-3 sm:px-6 md:px-12 py-3 pointer-events-none">
+        <button
+          onClick={() => {
+            (window as any).__isInstantNav = true;
+            window.history.pushState({}, '', '/#work');
+          }}
+          className="pointer-events-auto flex items-center gap-1.5 text-[10px] sm:text-xs uppercase tracking-[0.14em] sm:tracking-[0.2em] text-black/65 hover:text-black transition-colors group cursor-pointer bg-white/92 backdrop-blur px-3 py-2 min-h-[36px] rounded-full border border-black/15 shrink-0"
+        >
+          <span className="transition-transform group-hover:-translate-x-1">&larr;</span>
+          <span>Back</span>
+        </button>
 
-      {/* Fixed right-side quick links */}
-      <div className="fixed top-4 right-6 md:right-12 z-50 flex items-center gap-2">
-        {project.liveUrl && (
+        <div className="pointer-events-auto flex items-center gap-1.5 sm:gap-2 shrink-0">
+          {project.liveUrl && (
+            <a
+              href={project.liveUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-black/75 hover:text-black transition-colors bg-white/92 backdrop-blur px-2.5 sm:px-3.5 py-2 min-h-[36px] rounded-full border border-black/15 whitespace-nowrap"
+            >
+              Live<span className="hidden sm:inline"> Demo</span> &#8599;
+            </a>
+          )}
           <a
-            href={project.liveUrl}
+            href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-black/70 hover:text-black transition-colors bg-white/90 backdrop-blur px-3.5 py-1.5 rounded-full border border-black/15"
+            className="inline-flex items-center gap-1 text-[10px] sm:text-[11px] uppercase tracking-[0.12em] sm:tracking-[0.18em] text-white bg-black hover:bg-black/80 transition-colors px-2.5 sm:px-3.5 py-2 min-h-[36px] rounded-full whitespace-nowrap"
           >
-            Live Demo &#8599;
+            GitHub &#8599;
           </a>
-        )}
-        <a
-          href={project.repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 text-[11px] uppercase tracking-[0.18em] text-white bg-black hover:bg-black/80 transition-colors px-3.5 py-1.5 rounded-full"
-        >
-          GitHub &#8599;
-        </a>
+        </div>
       </div>
 
       {/* =============================================
@@ -318,9 +320,9 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({ project }) =
           />
 
           {/* Metallic gradient title */}
-          <div className="relative z-10 flex justify-center mb-6 overflow-hidden px-4 mt-28 md:mt-32">
+          <div className="relative z-10 flex justify-center mb-6 overflow-hidden px-3 sm:px-6 mt-24 md:mt-32 w-full">
             <h1
-              className="az-h-line select-none font-black leading-[0.92] tracking-[-0.03em] text-[clamp(3.2rem,11vw,9.5rem)] uppercase text-center whitespace-pre-line"
+              className="az-h-line select-none font-black leading-[0.92] tracking-[-0.03em] text-[clamp(1.9rem,10vw,9.5rem)] uppercase text-center whitespace-pre-line break-words max-w-full"
               style={{
                 background: `linear-gradient(180deg, ${project.accentColor} 0%, #333 100%)`,
                 WebkitBackgroundClip: 'text',
@@ -438,7 +440,7 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({ project }) =
 
           <div className="grid md:grid-cols-2 gap-px bg-black/8 mb-10">
             {project.features.map((s) => (
-              <div key={s.num} className="az-flow-card opacity-0 bg-white p-10 flex gap-7">
+              <div key={s.num} className="az-flow-card opacity-0 bg-white p-6 sm:p-10 flex gap-5 sm:gap-7">
                 <span className="text-5xl font-black text-black/[0.06] leading-none shrink-0 select-none tabular-nums">
                   {s.num}
                 </span>
@@ -477,7 +479,7 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({ project }) =
           <p className="az-reveal text-black/45 max-w-xl mb-20 leading-relaxed">{project.platformsDesc}</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-px bg-black/8">
             {project.platforms.map((p) => (
-              <div key={p.name} className="az-reveal bg-white p-8 flex flex-col gap-5">
+              <div key={p.name} className="az-reveal bg-white p-6 sm:p-8 flex flex-col gap-5">
                 <div className="flex gap-2">
                   <div className="flex items-center justify-center border border-black/15 rounded px-2.5 py-2 w-fit bg-[#fcfcfc]">
                     <img
@@ -522,11 +524,11 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({ project }) =
           <div className="divide-y divide-black/8 border border-black/8">
             {project.architecture.map((l) => (
               <div key={l.layer} className="grid md:grid-cols-3">
-                <div className="az-reveal p-10 bg-[#f7f7f7]">
+                <div className="az-reveal p-6 sm:p-10 bg-[#f7f7f7]">
                   <p className="text-xs uppercase tracking-widest text-black/30 mb-3">Layer {l.layer}</p>
-                  <h3 className="text-2xl font-black uppercase tracking-tight text-black">{l.title}</h3>
+                  <h3 className="text-xl sm:text-2xl font-black uppercase tracking-tight text-black">{l.title}</h3>
                 </div>
-                <div className="az-reveal md:col-span-2 p-10">
+                <div className="az-reveal md:col-span-2 p-6 sm:p-10">
                   <div className="flex flex-wrap gap-1.5 items-center text-[11px] uppercase tracking-widest text-black/30 mb-5">
                     {l.chain.map((n, i, a) => (
                       <React.Fragment key={n}>
@@ -562,7 +564,7 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({ project }) =
           </h2>
           <div className="grid md:grid-cols-3 gap-px bg-black/8">
             {project.concepts.map(({ term, def }) => (
-              <div key={term} className="az-reveal bg-white p-10">
+              <div key={term} className="az-reveal bg-white p-6 sm:p-10">
                 <h3 className="text-xl font-black uppercase tracking-tight mb-4 text-black">{term}</h3>
                 <p className="text-black/45 text-sm leading-relaxed">{def}</p>
               </div>
@@ -579,7 +581,7 @@ export const ProjectCaseStudy: React.FC<ProjectCaseStudyProps> = ({ project }) =
           <div>
             <p className="text-xs uppercase tracking-[0.3em] text-black/30 mb-4">Built &amp; Shipped</p>
             <h2
-              className="text-5xl sm:text-7xl md:text-8xl font-black tracking-tight uppercase leading-[0.95] select-none whitespace-pre-line"
+              className="text-4xl sm:text-7xl md:text-8xl font-black tracking-tight uppercase leading-[0.95] select-none whitespace-pre-line break-words"
               style={{
                 background: `linear-gradient(180deg, ${project.accentColor} 0%, #333 100%)`,
                 WebkitBackgroundClip: 'text',

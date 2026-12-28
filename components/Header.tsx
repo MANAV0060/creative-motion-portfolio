@@ -32,7 +32,9 @@ export const Header: React.FC = () => {
     e.preventDefault();
     const element = document.getElementById(sectionId);
     if (element && lenis) {
-      lenis.scrollTo(element, { duration: 7.2, offset: -100 });
+      lenis.scrollTo(element, { duration: 1.4, offset: -80 });
+    } else if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
     }
     setMenuOpen(false);
   };
@@ -55,12 +57,18 @@ export const Header: React.FC = () => {
 
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden p-2 hover:opacity-60 transition-opacity relative z-50 cursor-pointer"
-            aria-label="Toggle menu"
+            className="md:hidden p-3 min-w-[44px] min-h-[44px] flex items-center justify-center hover:opacity-60 transition-opacity relative z-50 cursor-pointer"
+            aria-label={menuOpen ? "Close menu" : "Open menu"}
           >
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-black">
-              <path d="M4 8h16M4 16h16" />
-            </svg>
+            {menuOpen ? (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="text-black">
+                <path d="M5 5l14 14M19 5L5 19" strokeLinecap="round" />
+              </svg>
+            ) : (
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" className="text-black">
+                <path d="M4 8h16M4 16h16" strokeLinecap="round" />
+              </svg>
+            )}
           </button>
         </nav>
       </header>
@@ -89,16 +97,29 @@ export const Header: React.FC = () => {
                   <a
                     href="#work"
                     onClick={(e) => handleNavClick(e, 'work')}
-                    className="text-3xl font-black uppercase tracking-tight text-black hover:opacity-60 transition-opacity"
+                    className="inline-block py-2 text-3xl font-black uppercase tracking-tight text-black hover:opacity-60 transition-opacity"
                   >
                     Work
                   </a>
                 </li>
                 <li>
                   <a
+                    href="/creative-projects"
+                    onClick={(e) => {
+                      e.preventDefault();
+                      setMenuOpen(false);
+                      window.history.pushState({}, '', '/creative-projects');
+                    }}
+                    className="inline-block py-2 text-3xl font-black uppercase tracking-tight text-black hover:opacity-60 transition-opacity"
+                  >
+                    Creative
+                  </a>
+                </li>
+                <li>
+                  <a
                     href="#ideology-and-contact"
                     onClick={(e) => handleNavClick(e, 'ideology-and-contact')}
-                    className="text-3xl font-black uppercase tracking-tight text-black hover:opacity-60 transition-opacity"
+                    className="inline-block py-2 text-3xl font-black uppercase tracking-tight text-black hover:opacity-60 transition-opacity"
                   >
                     About
                   </a>
@@ -107,7 +128,7 @@ export const Header: React.FC = () => {
                   <a
                     href="#contact"
                     onClick={(e) => handleNavClick(e, 'contact')}
-                    className="text-3xl font-black uppercase tracking-tight text-black hover:opacity-60 transition-opacity"
+                    className="inline-block py-2 text-3xl font-black uppercase tracking-tight text-black hover:opacity-60 transition-opacity"
                   >
                     Contact
                   </a>
