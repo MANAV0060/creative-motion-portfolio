@@ -1,36 +1,43 @@
 import React, { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 
-export const Hero: React.FC = () => {
+interface HeroProps {
+  isReady?: boolean;
+}
+
+export const Hero: React.FC<HeroProps> = ({ isReady = true }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const titleRef = useRef<HTMLHeadingElement>(null);
+  const entryTlRef = useRef<gsap.core.Timeline | null>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      const tl = gsap.timeline();
+      const tl = gsap.timeline({ paused: true });
 
       tl.from(".hero-line", {
         y: 100,
         opacity: 0,
-        duration: 1.5,
-        stagger: 0.2,
+        duration: 1.2,
+        stagger: 0.16,
         ease: "expo.out",
       })
       .from(".hero-image", {
         clipPath: "inset(0 0 100% 0)",
-        duration: 1.5,
+        duration: 1.4,
         ease: "power3.inOut"
-      })
+      }, 0.25)
       .from(".hero-meta", {
         opacity: 0,
-        duration: 1,
+        duration: 0.9,
         ease: "power2.out"
-      })
+      }, 0.6)
       .from(".hero-svg-container", {
         clipPath: "inset(0 100% 0 0)",
-        duration: 5,
-        ease: "power4.inOut"
-      },'-=1.5');
+        duration: 2.8,
+        ease: "power2.inOut"
+      }, 0.9);
+
+      entryTlRef.current = tl;
 
       // Mouse move interaction for contour layers (quickTo avoids creating 7 tweens per pixel)
       const layers = gsap.utils.toArray<HTMLElement>(".contour-layer");
@@ -56,6 +63,12 @@ export const Hero: React.FC = () => {
 
     return () => ctx.revert();
   }, []);
+
+  useEffect(() => {
+    if (isReady && entryTlRef.current) {
+      entryTlRef.current.play(0);
+    }
+  }, [isReady]);
 
   const contourShape = "rounded-[30%_70%_40%_60%/50%_30%_70%_50%]";
 

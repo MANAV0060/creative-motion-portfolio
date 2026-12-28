@@ -40,6 +40,19 @@ const App: React.FC = () => {
   const lenisRef = useRef<Lenis | null>(null);
   const rafIdRef = useRef<number | null>(null);
 
+  // Always start at the top Hero on full page refresh (prevents restoring scroll to #work / mid-page)
+  useEffect(() => {
+    if ('scrollRestoration' in window.history) {
+      window.history.scrollRestoration = 'manual';
+    }
+    if (window.location.pathname === '/' && window.location.hash === '#work') {
+      window.history.replaceState({}, '', '/');
+    }
+    if (window.location.pathname === '/') {
+      window.scrollTo(0, 0);
+    }
+  }, []);
+
   // Background music: auto-start immediately, unlock on first gesture if browser blocks autoplay
   useEffect(() => {
     const soundPath = '/audios/site-song.mp3';
@@ -327,7 +340,7 @@ const App: React.FC = () => {
           >
             <Header />
             <main>
-              <Hero />
+              <Hero isReady={!isLoading} />
               <CoreExpertise />
               <Projects />
               <AboutMe />
